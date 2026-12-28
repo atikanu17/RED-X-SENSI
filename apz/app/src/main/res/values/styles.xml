@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.RedXSensi" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">#09090B</item>
+        <item name="colorPrimary">#E11D48</item>
+    </style>
+</resources>

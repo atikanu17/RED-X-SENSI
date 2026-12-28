@@ -1,0 +1,331 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+:root {
+  --canvas: #09090b;
+  --surface: #121013;
+  --surface-elevated: #181519;
+  --border-subtle: #272126;
+  --border-strong: #3d242a;
+  --accent: #e11d48;
+  --accent-bright: #f43f5e;
+}
+
+html,
+body {
+  background-color: var(--canvas);
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rotating tactical rings around logo (compositor-only transforms) */
+@keyframes ring-spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ring-spin-ccw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-ring-cw {
+  animation: ring-spin-cw 6s linear infinite;
+  will-change: transform;
+}
+
+.animate-ring-cw-fast {
+  animation: ring-spin-cw 3.4s linear infinite;
+  will-change: transform;
+}
+
+.animate-ring-ccw {
+  animation: ring-spin-ccw 8s linear infinite;
+  will-change: transform;
+}
+
+/* Animated lighting sheen on primary action buttons */
+@keyframes tactical-sheen {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes border-orbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.btn-glow-wrap {
+  position: relative;
+  display: inline-flex;
+  padding: 1.5px;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: rgba(225, 29, 72, 0.25);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-glow-wrap::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 230deg,
+    rgba(244, 63, 94, 0.95) 290deg,
+    rgba(255, 228, 230, 0.95) 315deg,
+    rgba(225, 29, 72, 0.85) 340deg,
+    transparent 360deg
+  );
+  animation: border-orbit 3.6s linear infinite;
+  pointer-events: none;
+}
+
+.btn-glow-wrap:hover {
+  box-shadow: 0 0 22px -6px rgba(225, 29, 72, 0.7);
+}
+
+.btn-glow-wrap:active {
+  transform: scale(0.98);
+}
+
+.btn-glow-inner {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: calc(0.75rem - 1.5px);
+}
+
+.btn-glow-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-glow-wrap:hover .btn-glow-inner::after {
+  animation: tactical-sheen 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom crimson range slider */
+input[type="range"].sensi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 9999px;
+  background: #272126;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].sensi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f43f5e;
+  border: 2px solid #09090b;
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.35);
+  transition: transform 140ms ease;
+}
+
+input[type="range"].sensi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].sensi-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #f43f5e;
+  border: 2px solid #09090b;
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.35);
+}
+
+/* Subtle electric lightning shadow glow for Floating Window (compositor-only) */
+@keyframes lightning-flash {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  8% {
+    opacity: 0.38;
+  }
+  10% {
+    opacity: 0.1;
+  }
+  13% {
+    opacity: 0.52;
+  }
+  16% {
+    opacity: 0.12;
+  }
+  58% {
+    opacity: 0.14;
+  }
+  61% {
+    opacity: 0.44;
+  }
+  63% {
+    opacity: 0.11;
+  }
+  66% {
+    opacity: 0.3;
+  }
+  70% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes lightning-sweep {
+  0% {
+    transform: translate(-110%, -110%) rotate(28deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.35;
+  }
+  38% {
+    transform: translate(110%, 110%) rotate(28deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(110%, 110%) rotate(28deg);
+    opacity: 0;
+  }
+}
+
+.floating-lightning-surface {
+  position: relative;
+  box-shadow:
+    0 24px 64px -14px rgba(0, 0, 0, 0.96),
+    0 0 32px -8px rgba(225, 29, 72, 0.65),
+    inset 0 0 28px -14px rgba(244, 63, 94, 0.55);
+}
+
+.floating-lightning-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(244, 63, 94, 0.55) 0%, transparent 45%),
+    radial-gradient(ellipse at 86% 84%, rgba(225, 29, 72, 0.45) 0%, transparent 48%),
+    linear-gradient(125deg, transparent 35%, rgba(255, 200, 210, 0.28) 50%, transparent 65%);
+  animation: lightning-flash 4.8s ease-in-out infinite;
+}
+
+.floating-lightning-surface::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 42%,
+    rgba(244, 63, 94, 0.26) 49%,
+    rgba(255, 240, 243, 0.32) 50%,
+    rgba(225, 29, 72, 0.22) 51%,
+    transparent 58%
+  );
+  animation: lightning-sweep 5.4s linear infinite;
+}
+
+/* Dangerous dual readout card for Fire Button & DPI */
+.danger-readout-card {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(225, 29, 72, 0.26) 0%, transparent 58%),
+    linear-gradient(145deg, #1b0b10 0%, #110a0d 55%, #0c090b 100%);
+  border: 1px solid rgba(244, 63, 94, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 228, 230, 0.14),
+    0 10px 28px -14px rgba(225, 29, 72, 0.65);
+}
+
+/* Subtle tactical grid texture for background depth */
+.tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2228;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #402c34;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ring-cw,
+  .animate-ring-cw-fast,
+  .animate-ring-ccw,
+  .btn-glow-wrap::before,
+  .btn-glow-wrap:hover .btn-glow-inner::after,
+  .floating-lightning-surface::before,
+  .floating-lightning-surface::after {
+    animation: none !important;
+  }
+}

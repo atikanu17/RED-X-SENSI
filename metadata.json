@@ -1,0 +1,6 @@
+{
+  "name": "RED X SENSI",
+  "description": "Tactical sensitivity companion, interactive floating overlay panel, admin key manager, and Android APK project exporter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
